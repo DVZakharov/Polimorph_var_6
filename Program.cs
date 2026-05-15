@@ -67,7 +67,7 @@
         private readonly List<Currency> _currencies = [];
 
         public void Add(Currency currency) => _currencies.Add(currency);
-        public decimal TotalInRub() => _currencies.Select(x => x.ExchangeToRub()).ToList().Sum();
+        public decimal TotalInRub() => _currencies.Sum(x => Math.Round(x.ExchangeToRub(), 2));
         public void PrintContents()
         {
             Console.WriteLine("=== Содержимое кошелька ===");
