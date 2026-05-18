@@ -150,10 +150,13 @@
         {
             Console.Write(prompt);
             decimal result;
-            while (!decimal.TryParse(Console.ReadLine(), out result))
+            while (true)
             {
-                Console.Write(prompt);
-                Console.Write("\n");
+                Console.WriteLine("Некорректный формат числа. Попробуйте снова.");
+                Console.Write(prompt + "\n");
+
+                if (decimal.TryParse(Console.ReadLine(), out result))
+                    break;
             }
             return result;
         }
