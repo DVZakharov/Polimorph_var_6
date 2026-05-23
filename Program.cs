@@ -152,11 +152,11 @@
             decimal result;
             while (true)
             {
-                Console.WriteLine("Некорректный формат числа. Попробуйте снова.");
-                Console.Write(prompt + "\n");
-
                 if (decimal.TryParse(Console.ReadLine(), out result))
                     break;
+
+                Console.WriteLine("Некорректный формат числа. Попробуйте снова.");
+                Console.Write(prompt + "\n");
             }
             return result;
         }
